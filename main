@@ -1,0 +1,90 @@
+/*
+This is a program where you can play Rock, Paper, Scissors, Lizard, Spock from the TV show The Big Bang Theory.
+*/
+
+#include <iostream>
+#include <string>
+#include <stdlib.h>
+
+int main() {
+
+  srand(time(NULL)); // Sets a random seed for rand()
+
+  int computer = rand() % 5 + 1;
+  int user = 0;
+
+  std::string moves[5] = {"Rock", "Paper", "Scissors", "Lizard", "Spock"};
+  std::string situations[5][5] = {
+    {"bumps with", "gets covered by", "crushes", "crushes", "gets vaporized by"}, // Rock vs.
+    {"covers", "stacks with", "gets cut by", "gets eaten by", "disproves"}, // Paper vs.
+    {"gets crushed by", "cuts", "locks with", "decapitates", "gets crushed by"}, // Scissors vs.
+    {"gets crushed by", "eats", "gets decapitated by", "mates with", "poisons"}, // Lizard vs.
+    {"vaporizes", "gets disproved by", "crushes", "gets poisoned by", "hi-fives"}  // Spock vs.
+  };
+
+  std::cout << "====================\n";
+  std::cout << "rock paper scissors lizard spock!\n";
+  std::cout << "Rules: Scissors cuts Paper, Paper covers Rock, Rock crushes Lizard, Lizard poisons Spock, Spock smashes Scissors, Scissors decapitates Lizard, Lizard eats Paper, Paper disproves Spock, Spock vaporizes Rock, Rock crushes Scissors\n";
+  std::cout << "====================\n";
+
+  std::cout << "1) ✊\n";
+  std::cout << "2) ✋\n";
+  std::cout << "3) ✌️\n";
+  std::cout << "4) 🦎\n";
+  std::cout << "5) 👨\n";
+
+  std::cout << "Your turn: ";
+  std::cin >> user;
+  if (!(std::cin >> user) || user < 1 || user > 5) {
+    std::cout << "Invalid input! Please enter a number between 1 and 5.";
+    return 1;
+}
+
+  std::cout << "\nComputer's move: " << moves[computer - 1] << std::endl;
+  std::cout << "Your move: " << moves[user - 1] << std::endl;
+
+  std::cout << "\n" << moves[user - 1] << " " <<  situations[user - 1][computer - 1] << " " << moves[computer - 1] << ". ";
+  
+  switch(user){
+    case 1:
+      if(computer == 1) std::cout << "It's a tie!";
+      if(computer == 2) std::cout << "You lose!";
+      if(computer == 3) std::cout << "You win!";
+      if(computer == 4) std::cout << "You win!";
+      if(computer == 5) std::cout << "You lose!";
+      break;
+    case 2:
+      if(computer == 1) std::cout << "You win!";
+      if(computer == 2) std::cout << "It's a tie!";
+      if(computer == 3) std::cout << "You lose!";
+      if(computer == 4) std::cout << "You lose!";
+      if(computer == 5) std::cout << "You win!";
+      break;
+    case 3:
+      if(computer == 1) std::cout << "You lose!";
+      if(computer == 2) std::cout << "You win!";
+      if(computer == 3) std::cout << "It's a tie!";
+      if(computer == 4) std::cout << "You win!";
+      if(computer == 5) std::cout << "You lose!";
+      break;
+    case 4:
+      if(computer == 1) std::cout << "You lose!";
+      if(computer == 2) std::cout << "You win!";
+      if(computer == 3) std::cout << "You win!";
+      if(computer == 4) std::cout << "It's a tie!";
+      if(computer == 5) std::cout << "You lose!";
+      break;
+    case 5:
+      if(computer == 1) std::cout << "You win!";
+      if(computer == 2) std::cout << "You lose!";
+      if(computer == 3) std::cout << "You win!";
+      if(computer == 4) std::cout << "You lose!";
+      if(computer == 5) std::cout << "It's a tie!";
+      break;
+    default:
+      std::cout << "Invalid input!";
+      break;
+  }
+
+
+}
